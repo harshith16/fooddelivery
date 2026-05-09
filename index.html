@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodie Express</title>
+
+  <!-- Google Fonts for modern and expressive typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons (reliable CDN without SRI mismatch issues) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative blurred circles to make the background feel alive -->
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-orb orb-three"></div>
+
+  <main class="app-shell">
+    <header class="app-brand">
+      <p>Foodie Express</p>
+      <h1>Food Delivery App</h1>
+    </header>
+
+    <section class="pages">
+      <!-- Login Screen -->
+      <section class="page active" id="loginPage" data-page="login">
+        <div class="glass-card login-card">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your food journey.</p>
+
+          <form id="loginForm" class="form-stack" novalidate>
+            <label>
+              Email
+              <input type="email" id="emailInput" placeholder="you@example.com" required />
+            </label>
+
+            <label>
+              Password
+              <input type="password" id="passwordInput" placeholder="Enter password" required minlength="6" />
+            </label>
+
+            <a href="#" id="forgotPassword" class="forgot-link">Forgot Password?</a>
+
+            <button type="submit" class="primary-btn">Login</button>
+          </form>
+
+          <div class="social-wrap">
+            <p>Or continue with</p>
+            <div class="social-row">
+              <button type="button" class="social-btn" data-social="Google" aria-label="Google Login">
+                <i class="fa-brands fa-google"></i>
+              </button>
+              <button type="button" class="social-btn" data-social="Facebook" aria-label="Facebook Login">
+                <i class="fa-brands fa-facebook-f"></i>
+              </button>
+              <button type="button" class="social-btn" data-social="Apple" aria-label="Apple Login">
+                <i class="fa-brands fa-apple"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Page -->
+      <section class="page" id="homePage" data-page="home">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Delivering to your location</p>
+            <h2>Find your next meal</h2>
+          </div>
+          <button type="button" class="icon-btn" id="cartQuickBtn" aria-label="Open cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="badge" id="quickCartCount">0</span>
+          </button>
+        </div>
+
+        <label class="search-box" for="searchInput">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search for food or restaurant" />
+        </label>
+
+        <div class="category-row" id="categoryRow"></div>
+
+        <section class="section-block">
+          <div class="section-title">
+            <h3>Popular Restaurants</h3>
+            <button type="button" class="text-btn" id="openRestaurantFromHome">View Menu</button>
+          </div>
+          <div class="restaurant-row" id="restaurantList"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title">
+            <h3>Popular Picks</h3>
+            <span class="muted">Fast delivery</span>
+          </div>
+          <div class="food-grid" id="homeFoodGrid"></div>
+        </section>
+      </section>
+
+      <!-- Restaurant Page -->
+      <section class="page" id="restaurantPage" data-page="restaurant">
+        <article class="restaurant-hero glass-card">
+          <img id="restaurantBanner" src="" alt="Restaurant banner" />
+          <div class="hero-overlay"></div>
+          <div class="hero-meta">
+            <h2 id="restaurantName"></h2>
+            <p>
+              <i class="fa-solid fa-star"></i>
+              <span id="restaurantRating"></span>
+              <span class="dot-sep"></span>
+              <span id="restaurantEta"></span>
+            </p>
+          </div>
+        </article>
+
+        <div class="section-title top-gap">
+          <h3>Menu</h3>
+          <span class="muted">Best seller dishes</span>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- Cart Page -->
+      <section class="page" id="cartPage" data-page="cart">
+        <div class="section-title">
+          <h2>Your Cart</h2>
+          <button type="button" class="text-btn" id="clearCartBtn">Clear</button>
+        </div>
+
+        <div id="emptyCartState" class="empty-state glass-card hidden">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <p>Your cart is empty. Add tasty dishes to continue.</p>
+        </div>
+
+        <ul class="cart-list" id="cartList"></ul>
+
+        <div class="glass-card total-card" id="cartTotalCard">
+          <div class="total-line">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">Rs 0</strong>
+          </div>
+          <div class="total-line">
+            <span>Delivery Fee</span>
+            <strong id="deliveryFee">Rs 0</strong>
+          </div>
+          <div class="total-line total-final">
+            <span>Total</span>
+            <strong id="cartGrandTotal">Rs 0</strong>
+          </div>
+          <button type="button" class="primary-btn" id="checkoutBtn">Checkout</button>
+        </div>
+      </section>
+
+      <!-- Payment Page -->
+      <section class="page" id="paymentPage" data-page="payment">
+        <h2 class="payment-heading">Payment & Delivery</h2>
+
+        <form id="paymentForm" class="form-stack glass-card payment-form">
+          <label>
+            Full Name
+            <input type="text" id="fullName" required placeholder="Enter your full name" />
+          </label>
+
+          <label>
+            Mobile Number
+            <input type="tel" id="mobileNumber" required placeholder="10-digit number" pattern="[0-9]{10}" />
+          </label>
+
+          <label>
+            Delivery Address
+            <textarea id="deliveryAddress" required rows="3" placeholder="Flat / Street / Landmark"></textarea>
+          </label>
+
+          <div class="payment-options">
+            <p>Select Payment Method</p>
+            <label class="pay-option">
+              <input type="radio" name="paymentMethod" value="UPI" checked />
+              <span><i class="fa-solid fa-mobile-screen-button"></i> UPI</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="paymentMethod" value="Card" />
+              <span><i class="fa-regular fa-credit-card"></i> Card</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+              <span><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span>
+            </label>
+          </div>
+
+          <div class="glass-inner summary-box">
+            <h3>Order Summary</h3>
+            <div id="paymentSummaryItems"></div>
+            <div class="summary-total">
+              <span>Total Payable</span>
+              <strong id="paymentTotal">Rs 0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Place Order</button>
+        </form>
+      </section>
+    </section>
+
+    <nav class="bottom-nav hidden" id="bottomNav">
+      <button type="button" class="nav-btn active" data-nav="home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="restaurant">
+        <i class="fa-solid fa-utensils"></i>
+        <span>Restaurant</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+        <span class="badge tiny" id="navCartCount">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="payment">
+        <i class="fa-solid fa-credit-card"></i>
+        <span>Pay</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Toast message for quick user feedback -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Success popup animation after order placement -->
+  <div id="successModal" class="modal" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="check-wrap">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3>Order Placed Successfully!</h3>
+      <p>Your order is confirmed and on the way.</p>
+      <button type="button" id="closeSuccessBtn" class="primary-btn">Back to Home</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
